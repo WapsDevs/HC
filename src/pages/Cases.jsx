@@ -3,14 +3,14 @@ import Badge from '../components/Badge.jsx'
 import Sources from '../components/Sources.jsx'
 import { CASES } from '../content/cases.js'
 import { src } from '../content/sources.js'
-import { LEVELS, useLang } from '../i18n.js'
+import { AI_USE, LEVELS, useLang } from '../i18n.js'
 
 const T = {
   fr: {
     colon: ' :',
     eyebrow: 'Études de cas',
     title: 'Six œuvres réelles, lues avec HC',
-    lead: 'Ces exemples testent la grille sur des usages de l’IA documentés publiquement. Les niveaux indiqués sont des hypothèses.',
+    lead: 'Ces exemples testent la grille sur des usages de l’IA documentés publiquement. Les niveaux indiqués sont des hypothèses, établies avec la méthode 0.3.',
     warningTitle: 'À lire avant',
     warning: [
       'Aucune de ces œuvres n’a été déclarée ou évaluée selon HC. Les auteurs et studios cités n’ont pas participé à ce travail.',
@@ -19,6 +19,7 @@ const T = {
     ],
     facts: 'Ce qui est documenté',
     hypothesis: 'Classification hypothétique',
+    ai: 'IA générative',
     or: 'ou',
     part: 'Élément évalué à part',
     reasoning: 'Raisonnement',
@@ -30,7 +31,7 @@ const T = {
     colon: ':',
     eyebrow: 'Case studies',
     title: 'Six real works, read through HC',
-    lead: 'These examples test the grid against publicly documented uses of AI. The levels shown are hypotheses.',
+    lead: 'These examples test the grid against publicly documented uses of AI. The levels shown are hypotheses, made with method 0.3.',
     warningTitle: 'Before you read',
     warning: [
       'None of these works has been declared or assessed under HC. The authors and studios mentioned took no part in this work.',
@@ -39,6 +40,7 @@ const T = {
     ],
     facts: 'What is documented',
     hypothesis: 'Hypothetical classification',
+    ai: 'Generative AI',
     or: 'or',
     part: 'Element assessed separately',
     reasoning: 'Reasoning',
@@ -80,6 +82,7 @@ export default function Cases() {
                 {c.range && <><span className="text-muted">{t.or}</span><Badge level={c.range} lang={lang} size="md" /></>}
                 <span className="text-muted">{LEVELS[c.level].label[lang]}</span>
               </div>
+              <p className="mt-2 text-sm text-muted">{t.ai}{t.colon} <span className="text-ink">{AI_USE[c.ai][lang].toLowerCase()}</span></p>
               {c.part && (
                 <p className="mt-2 text-sm flex items-center gap-2">
                   <span className="text-muted">{t.part} ({c.part[lang]}){t.colon}</span>

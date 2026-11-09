@@ -6,21 +6,22 @@ import { LEVELS, PDF_URL, REPO_URL, useLang } from '../i18n.js'
 const T = {
   fr: {
     title: 'Savoir quelle place l’humain a prise dans une œuvre',
-    lead: 'HC est une proposition ouverte. Elle permet d’indiquer, pour un film, un jeu, un livre ou une bande dessinée, ce qui a été créé par des personnes et ce qui a été produit par l’IA générative.',
+    lead: 'HC est une proposition ouverte. Elle permet d’indiquer, pour un film, un jeu, un livre ou une bande dessinée, la part que des personnes ont prise dans sa conception et sa réalisation. L’usage de l’IA générative est précisé à part.',
     ctaLevels: 'Découvrir les trois niveaux',
     ctaDemo: 'Voir la démo streaming',
     levelsTitle: 'Trois niveaux',
     levelsAside: 'Ils décrivent une manière de travailler, pas la valeur du résultat.',
     levels: {
-      minus: 'L’IA générative produit une grande part des éléments finaux. Les personnes choisissent, assemblent et valident.',
-      base: 'Les personnes et l’IA générative contribuent toutes deux de façon importante aux éléments finaux.',
-      plus: 'Les choix et le travail humains forment l’essentiel de l’œuvre. L’IA générative reste limitée ou ponctuelle.',
+      minus: 'Les personnes lancent, choisissent et valident. L’essentiel repose sur des éléments générés, automatisés ou repris tels quels.',
+      base: 'Les personnes conçoivent ou dirigent une part importante de l’œuvre, mais pas l’essentiel de sa réalisation.',
+      plus: 'Les personnes conçoivent, dirigent et réalisent l’essentiel de l’œuvre, ou transforment en profondeur ce que produisent leurs outils.',
     },
     saysTitle: 'Ce que HC indique',
     says: [
       'Qui a pris les décisions créatives.',
       'Qui a fabriqué les éléments que l’on voit, lit ou entend.',
-      'Si la déclaration a été vérifiée par quelqu’un d’indépendant.',
+      'Comment l’IA générative a été utilisée, sans que cela change le niveau.',
+      'Si la déclaration a été examinée par quelqu’un d’extérieur.',
     ],
     notTitle: 'Ce que HC n’indique pas',
     nots: [
@@ -33,7 +34,7 @@ const T = {
     exampleWork: 'Le Phare des marées',
     exampleMeta: 'Film d’animation · 2026 · 1 h 32',
     exampleLine: 'Contribution humaine dominante. Scénario, dessin et animation réalisés par l’équipe. L’IA générative a servi à produire des textures de fond, retouchées ensuite.',
-    exampleStatus: 'Déclaré par le studio, non vérifié.',
+    exampleStatus: 'IA générative : ponctuelle. Déclaré par le studio, non évalué.',
     whoTitle: 'À qui HC s’adresse',
     who: [
       ['Au public', 'pour comprendre comment une œuvre a été faite, en une ligne.'],
@@ -52,21 +53,22 @@ const T = {
   },
   en: {
     title: 'Knowing how much of a work was made by people',
-    lead: 'HC is an open proposal. It gives films, games, books and comics a simple way to show what was created by people and what was produced by generative AI.',
+    lead: 'HC is an open proposal. It gives films, games, books and comics a simple way to show how much people contributed to their design and making. Use of generative AI is stated separately.',
     ctaLevels: 'See the three levels',
     ctaDemo: 'Try the streaming demo',
     levelsTitle: 'Three levels',
     levelsAside: 'They describe a way of working, not the value of the result.',
     levels: {
-      minus: 'Generative AI produces a large share of the final elements. People choose, assemble and approve.',
-      base: 'People and generative AI both make a significant contribution to the final elements.',
-      plus: 'Human choices and work make up most of the work. Generative AI plays a limited or occasional role.',
+      minus: 'People start, choose and approve. Most of the work relies on elements that are generated, automated or reused as they are.',
+      base: 'People design or direct a large part of the work, but not most of its making.',
+      plus: 'People design, direct and make most of the work, or deeply rework what their tools produce.',
     },
     saysTitle: 'What HC tells you',
     says: [
       'Who made the creative decisions.',
       'Who made the elements you see, read or hear.',
-      'Whether someone independent has checked the declaration.',
+      'How generative AI was used, without that changing the level.',
+      'Whether someone outside the work has reviewed the declaration.',
     ],
     notTitle: 'What HC does not tell you',
     nots: [
@@ -79,7 +81,7 @@ const T = {
     exampleWork: 'The Tide Lighthouse',
     exampleMeta: 'Animated film · 2026 · 1 h 32',
     exampleLine: 'Predominant human contribution. Script, drawing and animation by the team. Generative AI was used for background textures, which were then reworked.',
-    exampleStatus: 'Declared by the studio, not verified.',
+    exampleStatus: 'Generative AI: localised. Declared by the studio, not assessed.',
     whoTitle: 'Who HC is for',
     who: [
       ['Audiences', 'to understand how a work was made, in one line.'],

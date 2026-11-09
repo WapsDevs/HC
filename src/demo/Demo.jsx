@@ -5,7 +5,7 @@ import Sources from '../components/Sources.jsx'
 import { GitHubLink, LangSwitch } from '../components/HeaderTools.jsx'
 import { src } from '../content/sources.js'
 import { CATEGORIES, KINDS, TITLES } from './catalog.js'
-import { LEVELS, rememberLang, useLang } from '../i18n.js'
+import { AI_USE, LEVELS, rememberLang, useLang } from '../i18n.js'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -24,6 +24,7 @@ const UI = {
     imagesNote: 'Les affiches présentes sont dans le domaine public. Pour les œuvres récentes, un lien mène à la source.',
     learn: 'Comprendre HC',
     hcTitle: 'Contribution humaine',
+    aiNote: 'IA générative',
     hypothesis: 'Classification hypothétique',
     hypothesisHelp: 'Cette œuvre n’a pas fait de déclaration HC. Le niveau est proposé par le projet HC à partir de sources publiques.',
     or: 'ou',
@@ -46,6 +47,7 @@ const UI = {
     imagesNote: 'The posters shown are in the public domain. For recent works, a link leads to the source.',
     learn: 'Learn about HC',
     hcTitle: 'Human contribution',
+    aiNote: 'Generative AI',
     hypothesis: 'Hypothetical classification',
     hypothesisHelp: 'This work has not made an HC declaration. The level is suggested by the HC project, based on public sources.',
     or: 'or',
@@ -183,6 +185,7 @@ function Detail() {
             {t.hc.range && <><span className="text-white/55 text-sm">{ui.or}</span><Badge level={t.hc.range} status="hypothetical" lang={lang} tone="dark" size="md" /></>}
             <span className="font-medium text-white">{lvl.label[lang]}</span>
           </p>
+          <p className="mt-2 text-sm"><span className="text-white/60">{ui.aiNote}{lang === 'fr' ? ' : ' : ': '}</span>{AI_USE[t.hc.ai][lang].toLowerCase()}</p>
           <p className="mt-3 text-sm text-white/60">{ui.hypothesis}. {ui.hypothesisHelp}</p>
           <p className="mt-3 leading-7">{t.hc.summary[lang]}</p>
           <p className="mt-3 text-sm text-white/60"><span className="text-white/80">{ui.limits}.</span> {t.hc.limits[lang]}</p>

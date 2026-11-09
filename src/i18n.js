@@ -47,9 +47,17 @@ export const LEVELS = {
 
 export const STATUSES = {
   declared: { fr: 'Déclaré', en: 'Declared' },
-  verified: { fr: 'Vérifié', en: 'Verified' },
+  verified: { fr: 'Évalué', en: 'Assessed' },
   unverified: { fr: 'Non vérifié', en: 'Not verified' },
   hypothetical: { fr: 'Hypothèse', en: 'Hypothesis' },
+}
+
+// Mention distincte du niveau : comment l'IA générative a été utilisée.
+export const AI_USE = {
+  none: { fr: 'Aucune déclarée', en: 'None declared' },
+  assist: { fr: 'Assistance', en: 'Assistance' },
+  partial: { fr: 'Ponctuelle', en: 'Localised' },
+  extensive: { fr: 'Étendue', en: 'Extensive' },
 }
 
 const page = (path, fr, en) => ({ path, label: { fr, en } })

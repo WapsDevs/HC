@@ -23,6 +23,7 @@ const commons = (file) => `https://commons.wikimedia.org/wiki/File:${file}`
 // Résumé commun aux films muets : antérieurs de près d'un siècle aux outils génératifs.
 const classic = (year) => ({
   level: 'plus',
+  ai: 'none',
   summary: s(
     `Œuvre de ${year}, bien antérieure aux outils d’IA générative. Toute la création est humaine.`,
     `Made in ${year}, long before generative AI tools existed. All of the creative work is human.`,
@@ -177,6 +178,7 @@ export const TITLES = [
     ),
     hc: {
       level: 'plus',
+      ai: 'assist',
       summary: s(
         'Un outil d’apprentissage automatique, entraîné sur les dessins des artistes, a aidé à placer certains traits d’encrage. Le reste est conçu et fabriqué par l’équipe.',
         'A machine-learning tool trained on the artists’ drawings helped place some ink lines. Everything else was designed and made by the team.',
@@ -199,6 +201,7 @@ export const TITLES = [
     hc: {
       level: 'base',
       range: 'minus',
+      ai: 'extensive',
       summary: s(
         'Parker James enregistre les épisodes, et des membres de sa famille prêtent leur voix aux personnages. Toonstar les anime avec un moteur de production assisté par IA, et les versions étrangères sont doublées par IA.',
         'Parker James records the episodes, with family members voicing the characters. Toonstar animates them with an AI-assisted production engine, and foreign versions are dubbed with AI.',
@@ -223,13 +226,15 @@ export const TITLES = [
     ),
     hc: {
       level: 'minus',
+      range: 'base',
+      ai: 'extensive',
       summary: s(
         'Présenté comme un long métrage animé presque entièrement par IA, réalisé en environ 90 jours par une équipe de neuf personnes.',
         'Presented as a feature film animated almost entirely with AI, made in about 90 days by a team of nine.',
       ),
       limits: s(
-        'Les chiffres viennent du studio et d’un fournisseur d’outils, pas d’une source indépendante.',
-        'The figures come from the studio and a tool vendor, not from an independent source.',
+        'Les chiffres viennent du studio et d’un fournisseur d’outils. La part humaine dans l’écriture et la direction n’est pas documentée : le niveau pourrait être HC.',
+        'The figures come from the studio and a tool vendor. The human share in writing and direction is not documented: the level could be HC.',
       ),
       sources: ['robotsElevenLabs', 'robotsReview'],
     },
@@ -246,12 +251,14 @@ export const TITLES = [
       'A twelve-minute short: a team faces an icy mountain that seems to be hunting them.',
     ),
     hc: {
-      level: 'minus',
+      level: 'base',
+      range: 'minus',
+      ai: 'extensive',
       summary: s(
         'Le scénario est écrit par le réalisateur. Chaque plan a été généré avec DALL-E 2, puis animé avec un autre outil d’IA.',
         'The director wrote the script. Every shot was generated with DALL-E 2, then animated with another AI tool.',
       ),
-      limits: s('Le montage et le son ne sont pas détaillés dans les sources.', 'Editing and sound are not detailed in the sources.'),
+      limits: s('L’intention et l’écriture sont humaines, mais le montage et le son ne sont pas détaillés dans les sources, d’où l’hésitation avec HC−.', 'Intent and writing are human, but editing and sound are not detailed in the sources, hence the hesitation with HC−.'),
       sources: ['frostMit'],
     },
   },

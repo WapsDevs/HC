@@ -1,76 +1,94 @@
 import { Link } from 'react-router-dom'
 import { Note, PageHeader, Section, TableWrap } from '../components/Page.jsx'
 import Badge from '../components/Badge.jsx'
-import { LEVELS, STATUSES, useLang } from '../i18n.js'
+import { AI_USE, LEVELS, STATUSES, useLang } from '../i18n.js'
 
 // Repères qualitatifs pour la grille « quatre questions ».
 const MARK = {
-  human: { glyph: '●', fr: 'Surtout humain', en: 'Mostly human' },
-  shared: { glyph: '◐', fr: 'Partagé', en: 'Shared' },
-  gen: { glyph: '○', fr: 'Surtout génératif', en: 'Mostly generative' },
-  na: { glyph: '·', fr: 'Peu concerné', en: 'Rarely relevant' },
+  strong: { glyph: '●', fr: 'Déterminant', en: 'Decisive' },
+  strongNa: { glyph: '●', fr: 'Déterminant ou sans objet', en: 'Decisive or not applicable' },
+  sub: { glyph: '◐', fr: 'Substantiel', en: 'Substantial' },
+  lim: { glyph: '○', fr: 'Limité', en: 'Limited' },
 }
 
 const GRID = {
-  minus: ['shared', 'gen', 'shared', 'human'],
-  base: ['human', 'shared', 'human', 'human'],
-  plus: ['human', 'human', 'na', 'human'],
+  minus: ['sub', 'lim', 'lim', 'strong'],
+  base: ['strong', 'sub', 'sub', 'strong'],
+  plus: ['strong', 'strong', 'strongNa', 'strong'],
 }
+
+const STATUS_KEYS = ['declared', 'verified', 'unverified']
 
 const T = {
   fr: {
     eyebrow: 'Les niveaux',
     title: 'HC−, HC et HC+',
-    lead: 'Chaque niveau résume la place des personnes dans la fabrication d’une œuvre. Aucun n’est meilleur qu’un autre.',
+    lead: 'Chaque niveau résume la part que les personnes ont prise dans la conception, la direction et la réalisation d’une œuvre. Aucun n’est meilleur qu’un autre.',
     detailTitle: 'Chaque niveau en détail',
     observed: 'Ce que l’on observe souvent',
     example: 'Exemple type',
     notMean: 'Ce que cela ne veut pas dire',
     levels: {
       minus: {
-        observed: 'Une grande partie des images, textes, sons ou plans finaux sort d’un système génératif. Le travail humain porte surtout sur l’intention, le tri, l’assemblage et la validation.',
-        example: 'Un court métrage d’animation dont les plans sont générés à partir d’instructions. La réalisatrice choisit les plans, les monte et dirige les voix.',
-        notMean: 'Que l’œuvre est moins soignée, moins personnelle ou faite sans effort.',
+        observed: 'Les personnes interviennent surtout pour lancer, choisir et valider. La conception et la fabrication reposent pour l’essentiel sur des éléments générés, automatisés ou repris tels quels.',
+        example: 'Un court métrage d’animation produit à partir d’instructions, dont les plans sont choisis et montés sans être retravaillés.',
+        notMean: 'Que l’œuvre est moins soignée ou moins personnelle. Ni qu’elle utilise forcément de l’IA.',
       },
       base: {
-        observed: 'Les personnes conçoivent une part importante de l’œuvre et transforment ce que produit l’IA. L’IA générative fournit aussi des éléments visibles dans le résultat final.',
-        example: 'Un jeu dont les règles, les niveaux et le code sont conçus par l’équipe, mais dont beaucoup d’illustrations sont générées puis retouchées.',
+        observed: 'Les personnes conçoivent ou dirigent une part importante de l’œuvre. Une autre part repose sur des éléments générés, automatisés ou repris sans transformation importante.',
+        example: 'Un jeu dont les règles, les niveaux et le code sont conçus par l’équipe, avec de nombreuses illustrations générées et peu retouchées.',
         notMean: 'Un compromis tiède ou un niveau « moyen ».',
       },
       plus: {
-        observed: 'L’écriture, la conception et la fabrication sont pour l’essentiel humaines. L’IA générative intervient peu, sur des éléments secondaires ou localisés.',
-        example: 'Une bande dessinée dessinée à la main, dont quelques décors de fond ont été générés puis repeints.',
-        notMean: 'Qu’aucun logiciel n’a été utilisé, ni que l’œuvre est de meilleure qualité.',
+        observed: 'Les personnes conçoivent, dirigent et réalisent l’essentiel de l’œuvre, ou transforment en profondeur ce que produisent leurs outils, génératifs ou non.',
+        example: 'Une série animée écrite, dessinée et animée par l’équipe. Ou un film dont des milliers de plans générés ont été choisis et retravaillés selon une direction précise.',
+        notMean: 'Qu’aucune IA n’a été utilisée, ni que l’œuvre est de meilleure qualité.',
       },
     },
+    aiTitle: 'Deux informations distinctes',
+    aiAside: 'Utiliser beaucoup d’IA ne veut pas dire contribuer peu.',
+    ai: [
+      'Le niveau décrit la contribution humaine. L’usage de l’IA générative s’indique à part, par une courte mention.',
+      'L’un ne se déduit pas de l’autre. Une équipe peut écrire, diriger et retravailler une œuvre très assistée : HC+ avec une IA étendue. À l’inverse, un produit assemblé à partir de modèles et de banques d’images peut obtenir HC− sans aucune IA.',
+    ],
+    aiValues: {
+      none: 'Aucun contenu génératif conservé dans l’œuvre.',
+      assist: 'Outils génératifs utilisés pour préparer ou assister, sans contenu généré conservé tel quel.',
+      partial: 'Contenus générés conservés sur des éléments localisés ou secondaires.',
+      extensive: 'Contenus générés conservés dans une part importante de l’œuvre.',
+    },
+    aiLabel: 'Mention IA générative',
     gridTitle: 'Lire un niveau en quatre questions',
     gridAside: 'Profil typique. Une œuvre réelle peut s’en écarter sur une question sans changer de niveau.',
     questions: [
       'Qui prend les décisions créatives ?',
-      'Qui produit les éléments conservés ?',
-      'Qui transforme les sorties générées ?',
+      'Qui conçoit et réalise les éléments ?',
+      'Qui transforme ce qui est généré ou repris ?',
       'Qui sélectionne et valide ?',
     ],
     question: 'Question',
-    gridNote: 'La validation finale reste humaine dans les trois cas : quelqu’un décide toujours de publier. C’est la production des éléments qui fait surtout la différence.',
-    statusTitle: 'Le statut de la déclaration',
-    statusAside: 'Un niveau s’affiche toujours avec son statut.',
+    gridNote: 'La validation reste humaine dans les trois cas : quelqu’un décide toujours de publier. Elle pèse donc peu. La conception et la réalisation font la différence.',
+    gridLink: 'La méthode détaille dix dimensions et leur pondération par secteur',
+    statusTitle: 'Le degré d’assurance',
+    statusAside: 'Un niveau s’affiche toujours avec son degré d’assurance.',
     statuses: {
-      declared: 'Le producteur ou l’auteur a rempli la déclaration. Personne d’autre ne l’a encore contrôlée.',
-      verified: 'Un évaluateur indépendant a examiné la déclaration et les justificatifs.',
+      declared: 'L’auteur ou le producteur a rempli la fiche. Personne d’autre ne l’a contrôlée.',
+      verified: 'Une personne extérieure à l’œuvre a examiné la fiche et des justificatifs. C’est une évaluation documentée, pas une certification.',
       unverified: 'Les informations manquent ou n’ont pas pu être confirmées. HC+ n’est jamais attribué par défaut.',
     },
-    howVerify: 'Comment se passe la vérification',
+    certNote: 'Une certification indépendante pourrait exister un jour, portée par un organisme dédié. Elle n’existe pas aujourd’hui, et le projet HC ne certifie rien.',
+    howVerify: 'Comment se passe l’évaluation',
     noNumbersTitle: 'Pourquoi pas de pourcentage',
     noNumbers: [
       'Un chiffre comme « 80 % humain » semble précis, mais il ne l’est pas. Faut-il compter les heures, les fichiers, les plans, les décisions ?',
       'Une décision de cinq minutes peut orienter tout un film. Des heures d’exécution peuvent peser peu sur le résultat.',
-      'Les niveaux restent donc qualitatifs pour l’instant. Des seuils pourront être discutés après des tests sur des œuvres réelles.',
+      'L’évaluateur s’aide d’une grille notée, mais le public ne voit qu’un niveau et son profil. Aucun pourcentage de « part humaine » n’est publié.',
     ],
     badgeTitle: 'Le badge',
     badgeRules: [
       'Même couleur et même taille pour les trois niveaux.',
-      'Toujours accompagné, sur la fiche, du libellé en toutes lettres et du statut.',
+      'Toujours accompagné, sur la fiche, du libellé en toutes lettres et du degré d’assurance.',
+      'La mention IA s’affiche à côté, en texte, jamais comme un second badge.',
       'Le signe « − » est un vrai signe moins, plus lisible qu’un tiret. Les lecteurs d’écran annoncent « HC moins ».',
       'Pas d’icône de validation, de bouclier ou de médaille : cela ferait croire à une certification.',
     ],
@@ -79,56 +97,72 @@ const T = {
   en: {
     eyebrow: 'Levels',
     title: 'HC−, HC and HC+',
-    lead: 'Each level summarises the role people played in making a work. None is better than another.',
+    lead: 'Each level summarises how much people contributed to the design, direction and making of a work. None is better than another.',
     detailTitle: 'Each level in detail',
     observed: 'What you often see',
     example: 'Typical example',
     notMean: 'What it does not mean',
     levels: {
       minus: {
-        observed: 'Much of the final imagery, text, sound or footage comes from a generative system. Human work focuses on intent, sorting, assembling and approval.',
-        example: 'An animated short whose shots are generated from prompts. The director picks the shots, edits them and directs the voice actors.',
-        notMean: 'That the work is less careful, less personal or made without effort.',
+        observed: 'People mainly start, choose and approve. Design and production rely mostly on elements that are generated, automated or reused as they are.',
+        example: 'An animated short produced from prompts, whose shots are picked and edited without being reworked.',
+        notMean: 'That the work is less careful or less personal. Nor that it necessarily uses AI.',
       },
       base: {
-        observed: 'People design a large part of the work and reshape what the AI produces. Generative AI also supplies elements that remain visible in the final result.',
-        example: 'A game whose rules, levels and code are designed by the team, while many illustrations are generated and then retouched.',
+        observed: 'People design or direct a large part of the work. Another part relies on elements that are generated, automated or reused without much change.',
+        example: 'A game whose rules, levels and code are designed by the team, with many illustrations generated and lightly retouched.',
         notMean: 'A lukewarm compromise or an “average” level.',
       },
       plus: {
-        observed: 'Writing, design and production are mostly human. Generative AI plays a small role, on secondary or localised elements.',
-        example: 'A hand-drawn comic in which a few background scenes were generated and then repainted.',
-        notMean: 'That no software was used, or that the work is of higher quality.',
+        observed: 'People design, direct and make most of the work, or deeply rework what their tools produce, generative or not.',
+        example: 'An animated series written, drawn and animated by the team. Or a film where thousands of generated shots were selected and reworked to a precise direction.',
+        notMean: 'That no AI was used, or that the work is of higher quality.',
       },
     },
+    aiTitle: 'Two separate pieces of information',
+    aiAside: 'Using a lot of AI does not mean contributing little.',
+    ai: [
+      'The level describes human contribution. Use of generative AI is shown separately, as a short note.',
+      'One does not follow from the other. A team can write, direct and rework a heavily assisted work: HC+ with extensive AI. Conversely, a product assembled from templates and stock images can be HC− with no AI at all.',
+    ],
+    aiValues: {
+      none: 'No generated content kept in the work.',
+      assist: 'Generative tools used to prepare or assist, with no generated content kept as is.',
+      partial: 'Generated content kept in localised or secondary elements.',
+      extensive: 'Generated content kept in a large part of the work.',
+    },
+    aiLabel: 'Generative AI note',
     gridTitle: 'Reading a level through four questions',
     gridAside: 'Typical profile. A real work can differ on one question without changing level.',
     questions: [
       'Who makes the creative decisions?',
-      'Who produces the elements that are kept?',
-      'Who reworks generated outputs?',
+      'Who designs and makes the elements?',
+      'Who reworks what is generated or reused?',
       'Who selects and approves?',
     ],
     question: 'Question',
-    gridNote: 'Final approval stays human at every level: someone always decides to publish. The main difference lies in who produces the elements.',
-    statusTitle: 'Declaration status',
-    statusAside: 'A level is always shown with its status.',
+    gridNote: 'Approval stays human at every level: someone always decides to publish. So it carries little weight. Design and making are what set the levels apart.',
+    gridLink: 'The method details ten dimensions and how they are weighted by sector',
+    statusTitle: 'Level of assurance',
+    statusAside: 'A level is always shown with its level of assurance.',
     statuses: {
-      declared: 'The producer or author filled in the declaration. No one else has checked it yet.',
-      verified: 'An independent reviewer has examined the declaration and the supporting records.',
+      declared: 'The author or producer filled in the sheet. No one else has checked it.',
+      verified: 'Someone outside the work has reviewed the sheet and supporting records. This is a documented assessment, not a certification.',
       unverified: 'Information is missing or could not be confirmed. HC+ is never given by default.',
     },
-    howVerify: 'How verification works',
+    certNote: 'Independent certification could exist one day, run by a dedicated body. It does not exist today, and the HC project certifies nothing.',
+    howVerify: 'How assessment works',
     noNumbersTitle: 'Why there is no percentage',
     noNumbers: [
       'A figure like “80% human” looks precise, but it is not. Should we count hours, files, shots or decisions?',
       'A five-minute decision can shape a whole film. Hours of execution can weigh little on the result.',
-      'So the levels stay qualitative for now. Thresholds can be discussed once the grid has been tested on real works.',
+      'Assessors use a scored grid, but the public only sees a level and its profile. No “human share” percentage is published.',
     ],
     badgeTitle: 'The badge',
     badgeRules: [
       'Same colour and size for all three levels.',
-      'Always shown on the title page with the full label and the status.',
+      'Always shown on the title page with the full label and the level of assurance.',
+      'The AI note appears next to it as text, never as a second badge.',
       'The “−” is a true minus sign, easier to read than a hyphen. Screen readers announce “HC minus”.',
       'No check mark, shield or medal: these would suggest a certification.',
     ],
@@ -162,6 +196,19 @@ export default function Levels() {
         </div>
       </Section>
 
+      <Section title={t.aiTitle} aside={t.aiAside}>
+        <div className="space-y-3 leading-7">{t.ai.map((p) => <p key={p}>{p}</p>)}</div>
+        <h3 className="font-sans text-sm font-semibold mt-6 mb-2">{t.aiLabel}</h3>
+        <dl className="space-y-2 text-[0.95rem] leading-6">
+          {Object.keys(AI_USE).map((k) => (
+            <div key={k} className="grid sm:grid-cols-[9rem_1fr] gap-x-4">
+              <dt className="font-medium">{AI_USE[k][lang]}</dt>
+              <dd className="text-muted">{t.aiValues[k]}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
       <Section title={t.gridTitle} aside={t.gridAside}>
         <TableWrap label={t.gridTitle}>
           <table className="table-hc min-w-[34rem]">
@@ -192,17 +239,19 @@ export default function Levels() {
           </table>
         </TableWrap>
         <p className="mt-5 leading-7">{t.gridNote}</p>
+        <p className="mt-3"><Link to={`/${lang}/method`} className="link">{t.gridLink}</Link></p>
       </Section>
 
       <Section title={t.statusTitle} aside={t.statusAside}>
         <dl className="space-y-4 leading-7">
-          {Object.keys(STATUSES).map((s) => (
+          {STATUS_KEYS.map((s) => (
             <div key={s}>
               <dt className="font-medium">{STATUSES[s][lang]}</dt>
               <dd className="text-muted">{t.statuses[s]}</dd>
             </div>
           ))}
         </dl>
+        <div className="mt-6"><Note>{t.certNote}</Note></div>
         <p className="mt-5"><Link to={`/${lang}/verification`} className="link">{t.howVerify}</Link></p>
       </Section>
 

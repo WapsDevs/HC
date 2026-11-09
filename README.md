@@ -12,6 +12,15 @@ HC is an open proposal to show how much of a creative work was made by people. T
 
 **Accès rapide / Quick links :** [Les niveaux / Levels](https://wapsdevs.github.io/HC/#/fr/levels) · [Méthode / Method](https://wapsdevs.github.io/HC/#/fr/method) · [Démo streaming / Streaming demo](https://wapsdevs.github.io/HC/#/fr/demo) · [Présentation (PDF)](https://wapsdevs.github.io/HC/docs/HC_presentation.pdf)
 
+## Méthodologie / Method
+
+La version 0.3 sépare deux informations : le **niveau HC**, qui décrit la contribution humaine à travers dix dimensions pondérées par secteur, et une **mention IA générative**, indiquée à part. Les pondérations et les seuils sont des hypothèses à tester.
+
+Version 0.3 separates two pieces of information: the **HC level**, which describes human contribution through ten dimensions weighted by field, and a separate **generative AI note**. Weights and thresholds are hypotheses to be tested.
+
+- [Méthodologie détaillée / Detailed method](docs/methodologie.md) (FR)
+- [Rapport de recherche, novembre 2026 / Research report](docs/recherche-2026-11.md) (FR) : Cinéthikia (CST), ImpactBench (MIT), aides du CNC, autres initiatives, audit de HC
+
 ## Participer / Contributing
 
 Le dépôt reste ouvert aux critiques, aux cas réels et aux propositions, par une [Issue](https://github.com/WapsDevs/HC/issues) ou une Pull Request. Leur intégration reste à la discrétion de l'auteur du projet. Si le projet vous semble utile, une étoile sur le dépôt aide à le faire connaître.

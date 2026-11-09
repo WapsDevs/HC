@@ -44,6 +44,33 @@ export const SOURCES = {
     date: '2026',
   },
 
+  cnc2026: {
+    title: { fr: 'Aides du CNC et intelligence artificielle : les auteurs deviennent une condition de financement', en: 'CNC funding and artificial intelligence: human authors become a funding condition' },
+    publisher: 'Juriguide',
+    url: 'https://www.juriguide.com/2026/11/01/cnc-aides-intelligence-artificielle-auteurs-conditions-financement-novembre-2026/',
+    date: '2026',
+    note: { fr: 'Délibération du CNC n° 2026/CA/28, Journal officiel du 31 octobre 2026.', en: 'CNC decision no. 2026/CA/28, Journal officiel, 31 October 2026.' },
+  },
+  authorsGuild: {
+    title: 'Authors Guild opens Human Authored certification to all U.S. authors and publishers',
+    publisher: 'Publishers Weekly',
+    url: 'https://www.publishersweekly.com/pw/print/20260309/99836-authors-guild-opens-human-authored-certification-to-all-u-s-authors-and-publishers.html',
+    date: '2026',
+  },
+  cinethikia: {
+    title: 'Les permanents de la CST prennent la parole',
+    publisher: { fr: 'CST, Commission supérieure technique de l’image et du son', en: 'CST, French technical commission for image and sound' },
+    url: 'https://cst.fr/prise-parole-2026/',
+    date: '2026',
+    note: { fr: 'Présentation du projet Cinéthikia.', en: 'Presentation of the Cinéthikia project.' },
+  },
+  impactbench: {
+    title: 'ImpactBench: About',
+    publisher: 'MIT Media Lab',
+    url: 'https://impactbench.media.mit.edu/about',
+    date: '2026',
+  },
+
   // Pipelines
   toonboom: {
     title: 'The Storyboard Pipeline',

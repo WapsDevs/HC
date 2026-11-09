@@ -25,7 +25,7 @@
   @page {
     size: A4;
     margin: 20mm 20mm 22mm;
-    @bottom-left { content: "HC · Présentation · Version 0.2 · Novembre 2026"; font: 7.5pt "Inter", sans-serif; color: #5b6662; }
+    @bottom-left { content: "HC · Présentation · Version 0.3 · Novembre 2026"; font: 7.5pt "Inter", sans-serif; color: #5b6662; }
     @bottom-right { content: counter(page); font: 7.5pt "Inter", sans-serif; color: #5b6662; }
   }
   @page :first {
@@ -88,6 +88,11 @@
   .compact td { padding: 1.5mm 3mm 1.5mm 0; font-size: 8.4pt; }
   .compact-sec h3 { margin-top: 4.5mm; }
   .compact-sec .steps li { margin-bottom: 1mm; }
+  .dims td, .dims th { font-size: 8.2pt; padding: 1.5mm 2.5mm 1.5mm 0; }
+  .dims .fam td { font-size: 7.2pt; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); padding-top: 2.6mm; border-bottom: none; }
+  .dims .id, td.id { font-family: "Source Serif", serif; color: var(--accent); font-weight: 600; }
+  .weights th, .weights td { text-align: center; font-size: 8pt; padding: 1mm 1mm; }
+  .weights th:first-child, .weights td:first-child { text-align: left; width: 40mm; }
   .sources li { font-size: 8pt; line-height: 1.45; margin-bottom: 1.2mm; }
 </style>
 </head>
@@ -97,12 +102,12 @@
 <div class="cover">
   <div class="mark">HC</div>
   <div class="title">Contribution humaine dans les œuvres créatives</div>
-  <p class="lead">Une proposition ouverte pour indiquer au public la place des personnes dans la création d’un film, d’un jeu, d’un livre ou d’une bande dessinée.</p>
+  <p class="lead">Une proposition ouverte pour décrire la part que des personnes ont prise dans la conception et la réalisation d’un film, d’un jeu, d’un livre ou d’une bande dessinée.</p>
   <div class="levels"><span class="badge">HC−</span><span class="badge">HC</span><span class="badge">HC+</span></div>
-  <p class="small muted" style="margin-top:3mm;max-width:120mm">Trois niveaux qui décrivent la contribution humaine. Jamais la qualité d’une œuvre.</p>
+  <p class="small muted" style="margin-top:3mm;max-width:125mm">Trois niveaux qui décrivent la contribution humaine. L’usage de l’IA générative est indiqué à part. Jamais la qualité d’une œuvre.</p>
   <div class="status">
-    <p style="margin:0"><strong>Proposition exploratoire.</strong> Ce document est publié pour être discuté et testé. HC n’est ni une norme officielle, ni une certification, ni un label.</p>
-    <p style="margin:0;text-align:right">Présentation, version 0.2<br>Novembre 2026<br><a href="https://wapsdevs.github.io/HC/">wapsdevs.github.io/HC</a></p>
+    <p style="margin:0"><strong>Proposition exploratoire et indépendante.</strong> Elle est libre d’être discutée, critiquée, reprise ou utilisée comme point de départ par les acteurs du secteur. HC n’est ni une norme officielle, ni une certification, ni un label.</p>
+    <p style="margin:0;text-align:right">Présentation, version 0.3<br>Novembre 2026<br><a href="https://wapsdevs.github.io/HC/">wapsdevs.github.io/HC</a></p>
   </div>
 </div>
 
@@ -110,17 +115,17 @@
 <section>
   <p class="eyebrow">1. Le principe</p>
   <h2>Dire simplement qui a fait quoi</h2>
-  <p class="lead">HC résume en un code court la place que les personnes ont prise dans la conception et la fabrication d’une œuvre, et celle qu’y a prise l’IA générative.</p>
+  <p class="lead">HC résume en un code court la part que des personnes ont prise dans la conception, la direction et la réalisation d’une œuvre. Une courte mention précise, à part, comment l’IA générative a été utilisée.</p>
   <p>C’est un repère facultatif destiné au public. Il ne donne pas de note et ne dit à personne ce qu’il doit aimer, regarder ou acheter.</p>
-  <p>Les outils génératifs changent la façon de créer. Il est souvent difficile de savoir ce qu’ils ont produit dans une œuvre. HC propose des mots communs pour le dire, sans opposer la création humaine à la technologie.</p>
+  <p>Les outils génératifs changent la façon de créer. Mais savoir qu’une œuvre utilise de l’IA ne dit pas ce que les personnes y ont apporté. HC propose des mots communs pour décrire cet apport, sans opposer la création humaine à la technologie.</p>
 
   <div class="cols keep" style="margin-top:6mm">
     <div>
       <h3 style="margin-top:0">Ce que HC indique</h3>
       <ul>
-        <li>Qui a pris les décisions créatives.</li>
-        <li>Qui a fabriqué ce que l’on voit, lit ou entend.</li>
-        <li>Si la déclaration a été vérifiée par quelqu’un d’indépendant.</li>
+        <li>Qui a conçu, dirigé et réalisé l’œuvre.</li>
+        <li>Comment l’IA générative a été utilisée, sans que cela change le niveau.</li>
+        <li>Si la déclaration a été examinée par quelqu’un d’extérieur.</li>
       </ul>
     </div>
     <div>
@@ -149,17 +154,17 @@
 <section>
   <p class="eyebrow">2. Les niveaux</p>
   <h2>HC−, HC et HC+</h2>
-  <p class="lead">Chaque niveau décrit une manière de travailler. Aucun n’est meilleur qu’un autre, et aucun ne dit si l’œuvre est réussie.</p>
+  <p class="lead">Chaque niveau résume la part que les personnes ont prise dans l’œuvre. Aucun n’est meilleur qu’un autre, et aucun ne dit si l’œuvre est réussie.</p>
 
   <div class="level">
     <div><span class="badge">HC−</span></div>
     <div>
       <h3>Contribution humaine limitée</h3>
-      <p>Une grande partie des images, textes, sons ou plans finaux vient d’un système génératif. Les personnes définissent l’intention, trient, assemblent et valident.</p>
+      <p>Les personnes interviennent surtout pour lancer, choisir et valider. La conception et la fabrication reposent pour l’essentiel sur des éléments générés, automatisés ou repris tels quels.</p>
       <dl>
         <dt>Exemple type</dt><dt>Ce que cela ne veut pas dire</dt>
-        <dd>Un court métrage dont les plans sont générés à partir d’instructions. La réalisatrice choisit les plans, les monte et dirige les voix.</dd>
-        <dd>Que l’œuvre est moins soignée, moins personnelle ou faite sans effort.</dd>
+        <dd>Un court métrage produit à partir d’instructions, dont les plans sont choisis et montés sans être retravaillés.</dd>
+        <dd>Que l’œuvre est moins soignée ou moins personnelle. Ni qu’elle utilise forcément de l’IA.</dd>
       </dl>
     </div>
   </div>
@@ -167,10 +172,10 @@
     <div><span class="badge">HC</span></div>
     <div>
       <h3>Contribution humaine partagée</h3>
-      <p>Les personnes conçoivent une part importante de l’œuvre et transforment ce que produit l’IA. L’IA générative fournit aussi des éléments visibles dans le résultat.</p>
+      <p>Les personnes conçoivent ou dirigent une part importante de l’œuvre. Une autre part repose sur des éléments générés, automatisés ou repris sans transformation importante.</p>
       <dl>
         <dt>Exemple type</dt><dt>Ce que cela ne veut pas dire</dt>
-        <dd>Un jeu dont les règles, les niveaux et le code sont conçus par l’équipe, avec de nombreuses illustrations générées puis retouchées.</dd>
+        <dd>Un jeu dont les règles, les niveaux et le code sont conçus par l’équipe, avec de nombreuses illustrations générées et peu retouchées.</dd>
         <dd>Un compromis tiède ou un niveau « moyen ».</dd>
       </dl>
     </div>
@@ -179,11 +184,11 @@
     <div><span class="badge">HC+</span></div>
     <div>
       <h3>Contribution humaine dominante</h3>
-      <p>L’écriture, la conception et la fabrication sont pour l’essentiel humaines. L’IA générative intervient peu, sur des éléments secondaires ou localisés.</p>
+      <p>Les personnes conçoivent, dirigent et réalisent l’essentiel de l’œuvre, ou transforment en profondeur ce que produisent leurs outils, génératifs ou non.</p>
       <dl>
         <dt>Exemple type</dt><dt>Ce que cela ne veut pas dire</dt>
-        <dd>Une bande dessinée dessinée à la main, dont quelques décors de fond ont été générés puis repeints.</dd>
-        <dd>Qu’aucun logiciel n’a été utilisé, ou que l’œuvre est de meilleure qualité.</dd>
+        <dd>Une série animée écrite, dessinée et animée par l’équipe. Ou un film dont des milliers de plans générés ont été choisis et retravaillés selon une direction précise.</dd>
+        <dd>Qu’aucune IA n’a été utilisée, ni que l’œuvre est de meilleure qualité.</dd>
       </dl>
     </div>
   </div>
@@ -191,70 +196,129 @@
   <h3>Lire un niveau en quatre questions</h3>
   <table class="keep">
     <tr><th>Question</th><th class="c"><span class="badge">HC−</span></th><th class="c"><span class="badge">HC</span></th><th class="c"><span class="badge">HC+</span></th></tr>
-    <tr><td>Qui prend les décisions créatives ?</td><td class="c">Partagé</td><td class="c">Surtout humain</td><td class="c">Surtout humain</td></tr>
-    <tr><td>Qui produit les éléments conservés ?</td><td class="c">Surtout génératif</td><td class="c">Partagé</td><td class="c">Surtout humain</td></tr>
-    <tr><td>Qui transforme les sorties générées ?</td><td class="c">Partagé</td><td class="c">Surtout humain</td><td class="c muted">Peu concerné</td></tr>
-    <tr><td>Qui sélectionne et valide ?</td><td class="c">Surtout humain</td><td class="c">Surtout humain</td><td class="c">Surtout humain</td></tr>
+    <tr><td>Qui prend les décisions créatives ?</td><td class="c">Substantiel</td><td class="c">Déterminant</td><td class="c">Déterminant</td></tr>
+    <tr><td>Qui conçoit et réalise les éléments ?</td><td class="c">Limité</td><td class="c">Substantiel</td><td class="c">Déterminant</td></tr>
+    <tr><td>Qui transforme ce qui est généré ou repris ?</td><td class="c">Limité</td><td class="c">Substantiel</td><td class="c">Déterminant ou sans objet</td></tr>
+    <tr><td>Qui sélectionne et valide ?</td><td class="c">Déterminant</td><td class="c">Déterminant</td><td class="c">Déterminant</td></tr>
   </table>
-  <p class="small muted" style="margin-top:2mm">Profil typique. Quelqu’un décide toujours de publier : c’est surtout la production des éléments qui distingue les niveaux.</p>
 </section>
 
 <section>
   <p class="eyebrow">2. Les niveaux</p>
-  <h2>Statut, badge et chiffres</h2>
+  <h2>Deux informations distinctes</h2>
+  <p class="lead">Utiliser beaucoup d’IA ne veut pas dire contribuer peu. Le niveau décrit le travail humain ; l’usage de l’IA générative s’indique à part.</p>
+  <p>L’un ne se déduit pas de l’autre. Une équipe peut écrire, diriger et retravailler une œuvre très assistée : HC+ avec une IA étendue. À l’inverse, un produit assemblé à partir de modèles et de banques d’images peut obtenir HC− sans aucune IA.</p>
 
-  <h3 style="margin-top:2mm">Un niveau s’affiche toujours avec son statut</h3>
+  <h3>La mention IA générative</h3>
   <table>
-    <tr><td style="width:32mm"><b>Déclaré</b></td><td>Le producteur ou l’auteur a rempli la déclaration. Personne d’autre ne l’a encore contrôlée.</td></tr>
-    <tr><td><b>Vérifié</b></td><td>Un évaluateur indépendant a examiné la déclaration et les justificatifs.</td></tr>
-    <tr><td><b>Non vérifié</b></td><td>Les informations manquent ou n’ont pas pu être confirmées. HC+ n’est jamais attribué par défaut.</td></tr>
+    <tr><td style="width:32mm"><b>Aucune déclarée</b></td><td>Aucun contenu génératif conservé dans l’œuvre.</td></tr>
+    <tr><td><b>Assistance</b></td><td>Outils génératifs utilisés pour préparer ou assister, sans contenu généré conservé tel quel.</td></tr>
+    <tr><td><b>Ponctuelle</b></td><td>Contenus générés conservés sur des éléments localisés ou secondaires.</td></tr>
+    <tr><td><b>Étendue</b></td><td>Contenus générés conservés dans une part importante de l’œuvre.</td></tr>
   </table>
 
-  <h3>Un badge discret</h3>
-  <ul>
-    <li>Même couleur et même taille pour les trois niveaux.</li>
-    <li>Sur la fiche de l’œuvre, il est accompagné du libellé en toutes lettres et du statut, pour que « + » ne soit pas lu comme « mieux ».</li>
-    <li>Le « − » est un vrai signe moins, plus lisible qu’un tiret. Les lecteurs d’écran annoncent « HC moins ».</li>
-    <li>Ni coche, ni bouclier, ni médaille : ces symboles feraient croire à une certification.</li>
-  </ul>
+  <h3>Le degré d’assurance</h3>
+  <table>
+    <tr><td style="width:32mm"><b>Déclaré</b></td><td>L’auteur ou le producteur a rempli la fiche. Personne d’autre ne l’a contrôlée.</td></tr>
+    <tr><td><b>Évalué</b></td><td>Une personne extérieure à l’œuvre a examiné la fiche et des justificatifs. C’est une évaluation documentée, pas une certification.</td></tr>
+    <tr><td><b>Non vérifié</b></td><td>Les informations manquent ou n’ont pas pu être confirmées. HC+ n’est jamais attribué par défaut.</td></tr>
+  </table>
 
   <div class="keep" style="margin-top:5mm;padding:5mm;background:var(--soft);border-radius:3pt">
     <p class="small muted" style="margin-bottom:2mm">Exemple d’affichage sur une fiche (œuvre fictive)</p>
     <p style="margin:0 0 1mm"><b style="font-family:'Source Serif',serif;font-size:12pt">Le Phare des marées</b> &nbsp;<span class="badge">HC+</span></p>
     <p style="margin:0 0 1mm">Contribution humaine dominante. Scénario, dessin et animation réalisés par l’équipe. L’IA générative a produit des textures de fond, repeintes ensuite.</p>
-    <p class="small muted" style="margin:0">Déclaré par le studio, non vérifié.</p>
+    <p class="small muted" style="margin:0">IA générative : ponctuelle. Déclaré par le studio, non évalué.</p>
   </div>
 
-  <h3>Pourquoi pas de pourcentage</h3>
-  <p>Un chiffre comme « 80 % humain » semble précis, mais il ne l’est pas. Faudrait-il compter les heures, les fichiers, les plans ou les décisions ?</p>
-  <p>Une décision de cinq minutes peut orienter tout un film, quand des heures d’exécution pèsent peu sur le résultat. Les niveaux restent donc qualitatifs. Des seuils pourront être discutés après des tests sur des œuvres réelles.</p>
+  <h3>Un badge discret, sans pourcentage</h3>
+  <ul>
+    <li>Même couleur et même taille pour les trois niveaux, toujours accompagnés du libellé et du degré d’assurance. La mention IA s’affiche en texte, jamais comme un second badge.</li>
+    <li>Ni coche, ni bouclier, ni médaille : ces symboles feraient croire à une certification.</li>
+    <li>Aucun pourcentage de « part humaine » n’est publié. Une décision de cinq minutes peut orienter tout un film, quand des heures d’exécution pèsent peu sur le résultat.</li>
+  </ul>
 </section>
 
 <!-- 3. Méthode -->
 <section>
   <p class="eyebrow">3. Méthode</p>
-  <h2>Comment on évalue une œuvre</h2>
-  <p class="lead">HC regarde les étapes réelles de fabrication et pose les mêmes questions à chacune. Le niveau final se justifie par écrit.</p>
+  <h2>Dix dimensions de la contribution humaine</h2>
+  <p class="lead">Chaque œuvre est examinée selon dix dimensions, notées de la même façon puis pondérées selon le secteur. Chaque note s’appuie sur des éléments que quelqu’un d’autre peut examiner.</p>
 
-  <h3 style="margin-top:0">Principes</h3>
-  <div class="q">
-    <div><b>Neutre sur les méthodes</b>Aucune façon de créer n’est présentée comme supérieure.</div>
-    <div><b>Séparé de la qualité</b>Le niveau ne dit rien du talent ni de l’intérêt de l’œuvre.</div>
-    <div><b>Fondé sur le pipeline réel</b>On décrit les étapes vraiment suivies, pas un modèle imposé.</div>
-    <div><b>Centré sur l’IA générative</b>Les logiciels classiques ne changent pas le niveau.</div>
-    <div><b>Prudent</b>Sans preuve suffisante, on affiche « non vérifié » plutôt qu’un niveau flatteur.</div>
-    <div><b>Ouvert</b>Les règles sont publiques et peuvent évoluer.</div>
-  </div>
+  <p>On évalue une œuvre précise : un film, une saison, un livre, un jeu dans une version donnée. Les contenus tiers sont signalés : images, sons ou modèles sous licence, assets achetés, sous-traitance. Un élément repris tel quel ne compte pas comme une contribution propre à l’œuvre, même s’il a été créé par d’autres personnes.</p>
 
-  <h3>D’abord, le périmètre</h3>
-  <p>On évalue une œuvre précise : un film, une saison, un livre, un jeu dans une version donnée. Une franchise ne reçoit pas un niveau unique, et une mise à jour majeure peut changer le niveau. Les contenus tiers sont signalés : musique sous licence, banques d’images, assets achetés, sous-traitance.</p>
+  <table class="dims">
+    <tr><th style="width:9mm"></th><th style="width:46mm">Dimension</th><th>Ce que c’est</th><th style="width:52mm">À observer</th></tr>
+    <tr class="fam"><td colspan="4">Concevoir</td></tr>
+    <tr><td class="id">D1</td><td><b>Intention et conception</b></td><td>Sujet, propos, forme et contraintes de l’œuvre.</td><td class="muted">Note d’intention, dossier de développement daté.</td></tr>
+    <tr><td class="id">D2</td><td><b>Écriture et narration</b></td><td>Scénario, dialogues, textes, narrative design.</td><td class="muted">Versions successives, part écrite ou réécrite.</td></tr>
+    <tr><td class="id">D3</td><td><b>Recherche et documentation</b></td><td>Enquête, références et vérification.</td><td class="muted">Sources, repérages, entretiens.</td></tr>
+    <tr class="fam"><td colspan="4">Diriger</td></tr>
+    <tr><td class="id">D4</td><td><b>Direction artistique</b></td><td>Identité visuelle, sonore ou interactive cohérente.</td><td class="muted">Bible graphique, critères de rejet.</td></tr>
+    <tr><td class="id">D5</td><td><b>Sélection et arbitrage</b></td><td>Choix parmi prises, variantes et propositions.</td><td class="muted">Volume examiné, traces des rejets.</td></tr>
+    <tr class="fam"><td colspan="4">Réaliser</td></tr>
+    <tr><td class="id">D6</td><td><b>Création graphique et modélisation</b></td><td>Dessin, peinture, modélisation, texturing.</td><td class="muted">Fichiers sources, calques, provenance.</td></tr>
+    <tr><td class="id">D7</td><td><b>Composition et réalisation</b></td><td>Mise en scène, prise de vue, jeu, voix, mise en page, level design.</td><td class="muted">Feuilles de service, prototypes, enregistrements.</td></tr>
+    <tr><td class="id">D8</td><td><b>Transformation des contenus générés</b></td><td>Travail humain sur ce qui est généré. Sans objet si rien ne l’est.</td><td class="muted">Écart entre sortie brute et version finale.</td></tr>
+    <tr class="fam"><td colspan="4">Finaliser</td></tr>
+    <tr><td class="id">D9</td><td><b>Montage et finition</b></td><td>Assemblage, rythme, étalonnage, mixage, intégration.</td><td class="muted">Versions de montage, notes de finition.</td></tr>
+    <tr><td class="id">D10</td><td><b>Contrôle et validation</b></td><td>Relecture, tests, décision de publier.</td><td class="muted">Rapports de test, signataires.</td></tr>
+  </table>
 
-  <h3>Ce qui compte</h3>
+</section>
+
+<section>
+  <p class="eyebrow">3. Méthode</p>
+  <h2>Du profil au niveau</h2>
+
+  <h3 style="margin-top:2mm">Une même échelle pour toutes les dimensions</h3>
+  <table class="compact">
+    <tr><td style="width:8mm" class="id">0</td><td style="width:30mm"><b>Absente</b></td><td>Aucune décision humaine identifiable : élément automatisé, généré ou repris tel quel.</td></tr>
+    <tr><td class="id">1</td><td><b>Limitée</b></td><td>Des personnes lancent, choisissent ou valident, sans vraiment modifier.</td></tr>
+    <tr><td class="id">2</td><td><b>Substantielle</b></td><td>Des personnes dirigent précisément et transforment de façon visible.</td></tr>
+    <tr><td class="id">3</td><td><b>Déterminante</b></td><td>Des personnes conçoivent et réalisent l’essentiel ; les outils exécutent.</td></tr>
+  </table>
+
+  <h3>Pondération indicative par secteur</h3>
+  <table class="weights">
+    <tr><th></th><th>Cinéma</th><th>Animation</th><th>Jeu vidéo</th><th>Illustr. et BD</th><th>Photo</th><th>Design</th><th>Publicité</th><th>Archi.</th></tr>
+    <tr><td><b>D1</b> Intention</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr>
+    <tr><td><b>D2</b> Écriture</td><td>3</td><td>3</td><td>2</td><td>2</td><td>1</td><td>1</td><td>2</td><td>1</td></tr>
+    <tr><td><b>D3</b> Recherche</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td><td>3</td></tr>
+    <tr><td><b>D4</b> Direction artistique</td><td>2</td><td>3</td><td>3</td><td>3</td><td>2</td><td>3</td><td>3</td><td>2</td></tr>
+    <tr><td><b>D5</b> Sélection</td><td>2</td><td>2</td><td>2</td><td>2</td><td>3</td><td>2</td><td>2</td><td>2</td></tr>
+    <tr><td><b>D6</b> Création graphique</td><td>1</td><td>3</td><td>3</td><td>3</td><td>1</td><td>3</td><td>2</td><td>2</td></tr>
+    <tr><td><b>D7</b> Réalisation</td><td>3</td><td>2</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>3</td></tr>
+    <tr><td><b>D8</b> Transformation</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
+    <tr><td><b>D9</b> Montage</td><td>3</td><td>2</td><td>1</td><td>1</td><td>2</td><td>1</td><td>3</td><td>1</td></tr>
+    <tr><td><b>D10</b> Validation</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+  </table>
+  <p class="small muted" style="margin-top:2mm">3 déterminant, 2 important, 1 secondaire. Ces poids sont des hypothèses à soumettre aux professionnels de chaque secteur.</p>
+
+  <h3>Lire le niveau</h3>
+  <p class="small">Indice : somme des notes multipliées par leur poids, divisée par le maximum possible.</p>
+  <table class="compact keep">
+    <tr><td style="width:14mm"><span class="badge">HC+</span></td><td>Indice d’au moins 0,70, et intention notée au moins 2.</td></tr>
+    <tr><td><span class="badge">HC</span></td><td>Indice entre 0,40 et 0,70, ou indice d’au moins 0,70 sans intention suffisante.</td></tr>
+    <tr><td><span class="badge">HC−</span></td><td>Indice inférieur à 0,40.</td></tr>
+  </table>
+  <div class="note">Seuils provisoires, à calibrer sur des œuvres réelles. L’indice n’est jamais publié. Si plus de 30 % du poids n’est pas documenté, le niveau est « non vérifié » et ne peut pas être HC+.</div>
+
+  <h3>Exemple de profil (film d’animation fictif)</h3>
+  <p class="small">Intention 3, écriture 3, recherche 2, direction artistique 3, sélection 2, création graphique 2 (décors de fond générés), réalisation 3, transformation 3 (décors entièrement repeints), montage 3, validation 3. Indice 60 / 66, soit environ 0,91.</p>
+  <p><b>Niveau proposé : HC+.</b> Mention IA : ponctuelle.</p>
+</section>
+
+<section>
+  <p class="eyebrow">3. Méthode</p>
+  <h2>Ce qui compte comme IA générative</h2>
+  <p class="lead">Pour la mention IA, c’est la fonction de l’outil qui compte, pas son nom commercial.</p>
+
   <div class="cols keep">
     <div>
       <p class="small" style="font-weight:600;margin-bottom:1.5mm">Pris en compte</p>
       <ul class="small">
-        <li>Texte, image, vidéo, voix, musique ou modèle 3D générés et conservés dans l’œuvre.</li>
+        <li>Texte, image, vidéo, voix ou modèle 3D générés et conservés dans l’œuvre.</li>
         <li>Code généré qui définit des mécaniques ou des contenus.</li>
         <li>Réécriture ou transformation générative d’un élément créatif.</li>
         <li>Contenu généré pendant l’utilisation, par exemple des dialogues produits en direct.</li>
@@ -270,44 +334,20 @@
       </ul>
     </div>
   </div>
-  <p class="small muted">C’est la fonction de l’outil qui compte, pas son nom commercial.</p>
-
-  <h3>Quatre questions pour chaque étape</h3>
-  <div class="q">
-    <div><b>Décider</b>Qui choisit l’intention, la direction, ce qui est gardé ou rejeté ?</div>
-    <div><b>Produire</b>Qui fabrique les éléments présents dans l’œuvre finale ?</div>
-    <div><b>Transformer</b>Les sorties générées sont-elles reprises en profondeur, ou gardées telles quelles ?</div>
-    <div><b>Valider</b>Qui assume la sélection et l’approbation finale ?</div>
-  </div>
-</section>
-
-<section>
-  <p class="eyebrow">3. Méthode</p>
-  <h2>Du détail au niveau</h2>
-
-  <ol class="steps" style="margin-top:2mm">
-    <li><span>Lister les étapes réellement utilisées.</span></li>
-    <li><span>Pour chacune, répondre aux quatre questions : surtout humain, partagé ou surtout génératif.</span></li>
-    <li><span>Repérer les étapes qui pèsent le plus dans ce que le public perçoit de l’œuvre.</span></li>
-    <li><span>Proposer un niveau et le justifier en deux ou trois phrases.</span></li>
-    <li><span>En cas de doute, ne pas attribuer HC+ et indiquer « non vérifié ».</span></li>
-  </ol>
-  <div class="note">L’étape 3 est une hypothèse à tester. Le poids d’une étape varie : les dialogues comptent beaucoup dans un film d’animation, moins dans un jeu de stratégie.</div>
-
-  <h3>Exemple de fiche</h3>
-  <table class="keep">
-    <tr><th>Étape</th><th>Décider</th><th>Produire</th><th>Transformer</th><th>Valider</th></tr>
-    <tr><td><b>Scénario</b></td><td>Humain</td><td>Humain</td><td class="muted">Rien à reprendre</td><td>Humain</td></tr>
-    <tr><td><b>Storyboard</b></td><td>Humain</td><td style="color:var(--accent)">Partagé</td><td>Humain</td><td>Humain</td></tr>
-    <tr><td><b>Décors</b></td><td>Humain</td><td style="color:var(--accent)">Génératif</td><td>Humain</td><td>Humain</td></tr>
-    <tr><td><b>Personnages et animation</b></td><td>Humain</td><td>Humain</td><td class="muted">Rien à reprendre</td><td>Humain</td></tr>
-    <tr><td><b>Bande originale</b></td><td>Humain</td><td>Humain</td><td class="muted">Rien à reprendre</td><td>Humain</td></tr>
-  </table>
-  <p style="margin-top:2.5mm"><b>Niveau proposé : HC+.</b> Les décors de fond sont générés puis repeints. Le reste est conçu et fabriqué par l’équipe.</p>
 
   <h3>Génération ou assistance ?</h3>
   <p>Une image générée et gardée telle quelle n’a pas le même rôle qu’un outil qui nettoie une ligne. Une sortie générée puis entièrement redessinée s’évalue sur le résultat final et sur le travail de reprise : elle n’est ni « 100 % IA » ni « 100 % humaine » d’office.</p>
   <p>Une voix de synthèse produite avec l’accord d’un comédien reste un contenu génératif. Le consentement se signale à part, car HC ne mesure pas l’éthique.</p>
+
+  <h3>Principes</h3>
+  <div class="q">
+    <div><b>Neutre sur les méthodes</b>Aucune façon de créer n’est présentée comme supérieure.</div>
+    <div><b>Séparé de la qualité</b>Le niveau ne dit rien du talent ni de l’intérêt de l’œuvre.</div>
+    <div><b>Contribution et IA séparées</b>Le niveau décrit le travail humain, la mention IA décrit les outils.</div>
+    <div><b>Fondé sur des faits observables</b>Chaque note renvoie à des éléments vérifiables.</div>
+    <div><b>Prudent</b>Sans preuve suffisante, on affiche « non vérifié » plutôt qu’un niveau flatteur.</div>
+    <div><b>Ouvert</b>Pondérations, seuils et règles sont publics et peuvent évoluer.</div>
+  </div>
 
   <h3>Ce qu’il n’est pas utile de publier</h3>
   <p>Ni secrets de fabrication, ni prompts, ni données personnelles. Un registre confidentiel peut être présenté au seul évaluateur.</p>
@@ -336,16 +376,33 @@
 <!-- 5. Vérification -->
 <section class="compact-sec">
   <p class="eyebrow">5. Vérification</p>
-  <h2>Déclarer, documenter, contrôler</h2>
-  <p class="lead">Un badge n’a de valeur que si l’on peut vérifier ce qu’il affirme. HC distingue donc ce qui est déclaré de ce qui est contrôlé.</p>
+  <h2>Déclarer, documenter, évaluer</h2>
+  <p class="lead">Un badge n’a de valeur que si l’on peut vérifier ce qu’il affirme. HC distingue donc une autoévaluation d’un contrôle.</p>
 
   <ol class="steps">
-    <li><span><b>Déclaration.</b> Le producteur ou l’auteur remplit une fiche, étape par étape.</span></li>
+    <li><span><b>Déclaration.</b> L’auteur ou le producteur remplit une fiche : périmètre, profil sur les dix dimensions, usages génératifs, niveau proposé.</span></li>
     <li><span><b>Justificatifs.</b> Il garde des traces proportionnées : versions de travail, suivi de production, exemples de sorties, validations.</span></li>
-    <li><span><b>Contrôle.</b> Un évaluateur indépendant vérifie la cohérence. L’ampleur des contrôles dépend de la taille du projet et du risque.</span></li>
-    <li><span><b>Publication.</b> Le public voit le niveau et le statut. La fiche détaillée reste accessible par un lien ou un QR code.</span></li>
+    <li><span><b>Évaluation.</b> Une personne extérieure à l’œuvre, sans lien avec elle, examine la fiche et un échantillon de justificatifs.</span></li>
+    <li><span><b>Publication.</b> Le public voit le niveau, la mention IA et le degré d’assurance. La fiche détaillée reste accessible par un lien ou un QR code.</span></li>
     <li><span><b>Recours.</b> Toute personne peut contester. Le niveau peut être corrigé ou retiré en cas de fausse déclaration.</span></li>
   </ol>
+
+  <h3>Trois degrés d’assurance</h3>
+  <table class="compact">
+    <tr><th style="width:38mm">Degré</th><th style="width:48mm">Qui</th><th>Ce qui est vérifié</th></tr>
+    <tr><td><b>Déclaration</b></td><td>L’auteur ou le producteur</td><td>Rien. La fiche est publique et engage son signataire.</td></tr>
+    <tr><td><b>Évaluation documentée</b></td><td>Une personne extérieure, sans lien avec l’œuvre</td><td>La cohérence de la fiche avec des justificatifs, sur échantillon.</td></tr>
+    <tr><td><b>Certification indépendante</b></td><td>Un organisme dédié, s’il est un jour créé</td><td>Procédure publique, évaluateurs formés, audits, recours. N’existe pas aujourd’hui.</td></tr>
+  </table>
+
+  <h3>Rendre l’évaluation fiable</h3>
+  <ul>
+    <li><b>Double évaluation.</b> Deux personnes notent la même fiche sans se consulter. Leur accord est mesuré, et leurs désaccords servent à préciser la grille.</li>
+    <li><b>Cas de référence.</b> Avant tout usage large, la grille est testée sur 10 à 20 œuvres réelles. Notes et désaccords sont publiés.</li>
+    <li><b>Contributions invisibles.</b> Un journal de production léger, des captures d’étapes ou des témoignages croisés documentent ce qui ne se voit pas à l’écran.</li>
+    <li><b>Pas de pénalité pour l’IA.</b> Le niveau ne dépend pas de la mention IA, et le travail de transformation des contenus générés est pris en compte.</li>
+    <li><b>Conflits d’intérêts.</b> Un évaluateur déclare ses liens avec l’œuvre, le studio ou les fournisseurs d’outils. Personne n’évalue ses propres œuvres.</li>
+  </ul>
 
   <h3>Une preuve proportionnée</h3>
   <table class="compact">
@@ -353,21 +410,27 @@
     <tr><td><b>Petite équipe</b></td><td>Suivi de production existant, échanges de validation, journal des outils génératifs.</td></tr>
     <tr><td><b>Grand studio</b></td><td>Registre par département, contrats des prestataires, contrôle par échantillon.</td></tr>
   </table>
-  <p class="small muted" style="margin-top:2mm">Ce sont des pistes. Le niveau de preuve exigible reste à définir avec les personnes concernées.</p>
+</section>
 
-  <h3>Qui vérifie</h3>
-  <p>Personne ne devrait certifier ses propres œuvres, ni fixer seul les règles pour les autres. À terme, HC devrait être porté par une structure indépendante où siégeraient créateurs, studios, plateformes, chercheurs, public et spécialistes de l’audit, avec des règles et des décisions publiques.</p>
-  <div class="note">Cette structure n’existe pas aujourd’hui. Aucune déclaration n’est actuellement vérifiée selon HC.</div>
+<section class="compact-sec">
+  <p class="eyebrow">5. Vérification</p>
+  <h2>Qui évalue, et ce qui existe déjà</h2>
+
+  <h3 style="margin-top:2mm">Qui évalue</h3>
+  <p>Personne ne devrait évaluer ses propres œuvres, ni fixer seul les règles pour les autres. À terme, une évaluation indépendante supposerait une structure dédiée, avec des règles et des décisions publiques.</p>
+  <div class="note">Cette structure n’existe pas aujourd’hui. Aucune œuvre n’est actuellement évaluée ou certifiée selon HC, et le projet HC ne certifie rien.</div>
 
   <h3>Ce qui existe déjà</h3>
   <table class="compact">
     <tr><td style="width:46mm"><b>Règlement européen sur l’IA, article 50</b></td><td>Impose de signaler certains contenus générés ou manipulés, comme les hypertrucages.</td></tr>
-    <tr><td><b>C2PA et vocabulaire IPTC</b></td><td>Standards techniques qui attachent à un fichier son historique de création. HC pourrait s’appuyer sur ces données.</td></tr>
+    <tr><td><b>C2PA et vocabulaire IPTC</b></td><td>Standards techniques qui attachent à un fichier son historique de création. Utiles comme justificatifs.</td></tr>
+    <tr><td><b>Aides du CNC</b></td><td>Depuis le 31 octobre 2026, les aides à la production supposent de justifier l’intervention d’au moins un auteur humain, notamment pour le scénario. Une condition minimale, pas une mesure graduée.</td></tr>
+    <tr><td><b>Human Authored (Authors Guild)</b></td><td>Mention pour les livres écrits par des humains, attribuée sur déclaration. Elle répond par oui ou par non.</td></tr>
+    <tr><td><b>Cinéthikia (CST)</b></td><td>Projet annoncé en 2026 pour évaluer les outils d’IA utilisés dans la production de films. Méthodes et résultats pas encore publiés.</td></tr>
     <tr><td><b>Déclarations sur Steam</b></td><td>Les développeurs signalent les contenus générés présents dans le jeu et ceux générés pendant la partie.</td></tr>
     <tr><td><b>Règles des Oscars</b></td><td>Pour les films de 2026, les prix d’interprétation et de scénario exigent un travail humain.</td></tr>
-    <tr><td><b>Copyright Office américain</b></td><td>Rappelle que le droit d’auteur suppose une création humaine, appréciée au cas par cas.</td></tr>
   </table>
-  <p style="margin-top:2.5mm">HC ne remplace aucun de ces dispositifs. Son objet est différent : décrire au public, en une ligne, la place des personnes dans toute l’œuvre.</p>
+  <p style="margin-top:2.5mm">HC ne remplace aucun de ces dispositifs. La plupart disent si de l’IA a été utilisée ou si un humain est intervenu. HC propose de décrire, de façon graduée et pour plusieurs secteurs, où et comment les personnes ont contribué.</p>
 </section>
 
 <!-- 6. Limites et suite -->
@@ -377,22 +440,22 @@
 
   <h3 style="margin-top:2mm">Limites assumées</h3>
   <ul>
-    <li>Les définitions sont qualitatives. Deux évaluateurs peuvent arriver à des niveaux différents.</li>
+    <li>Les notes restent des jugements. La grille réduit l’arbitraire sans le supprimer.</li>
+    <li>Les pondérations et les seuils sont des hypothèses qui n’ont pas encore été testées.</li>
     <li>Sans vérification indépendante, un niveau repose sur la bonne foi du déclarant.</li>
-    <li>Les secteurs n’ont pas tous le même poids d’étapes, ce qui rend les comparaisons délicates.</li>
-    <li>HC ne dit rien du droit d’auteur, des données d’entraînement ni de l’éthique des outils.</li>
+        <li>HC ne dit rien du droit d’auteur, des données d’entraînement ni de l’éthique des outils.</li>
   </ul>
 
   <h3>Questions ouvertes</h3>
   <ul>
-    <li>Comment traiter les assets achetés, les bibliothèques et les contenus réutilisés ?</li>
+    <li>Les pondérations reflètent-elles les métiers ? Où placer les seuils 0,40 et 0,70 ?</li>
+    <li>Quel accord entre évaluateurs est acceptable pour publier un niveau ?</li>
     <li>Quel niveau de preuve demander à un auteur seul sans alourdir son travail ?</li>
     <li>Comment déclarer un jeu en ligne dont le contenu change chaque saison ?</li>
-    <li>Faut-il une mention distincte pour le contenu généré pendant l’utilisation ?</li>
-    <li>Qui financerait une structure indépendante, et comment éviter les conflits d’intérêts ?</li>
+        <li>Qui financerait une structure indépendante, et comment éviter les conflits d’intérêts ?</li>
   </ul>
 
-  <h3>Prochaine étape : tester</h3>
+  <h3>Une façon de la tester</h3>
   <ol class="steps">
     <li><span>Réunir 8 à 15 personnes aux profils variés : animation, jeu vidéo, bande dessinée, indépendants, production, recherche, droit, public.</span></li>
     <li><span>Appliquer la grille à 10 à 20 œuvres réalisées de façons différentes.</span></li>
@@ -401,7 +464,7 @@
   </ol>
 
   <h3>Participer</h3>
-  <p>Critiques, cas concrets et propositions sont les bienvenus, y compris s’ils remettent en cause l’approche. Les échanges se font sur GitHub.</p>
+  <p>Le dépôt GitHub reste ouvert aux critiques, aux cas concrets et aux propositions. Leur intégration reste à la discrétion de l’auteur du projet. La méthodologie complète et le rapport de recherche y sont publiés.</p>
   <p>Site : <a href="https://wapsdevs.github.io/HC/">wapsdevs.github.io/HC</a><br>Dépôt et discussions : <a href="https://github.com/WapsDevs/HC/issues">github.com/WapsDevs/HC/issues</a></p>
 
   <div class="rule"></div>
@@ -413,8 +476,11 @@
     <li><a href="https://learn.toonboom.com/modules/the-animation-pipeline/topic/the-storyboard-pipeline">The Storyboard Pipeline</a>, Toon Boom Learn.</li>
     <li><a href="https://www.ubisoft.com/fr-fr/company/how-we-make-games/creative-process">Processus créatif</a>, Ubisoft.</li>
     <li><a href="https://riba.org/work/insights-and-resources/riba-plan-of-work">RIBA Plan of Work</a>, Royal Institute of British Architects.</li>
+    <li><a href="https://cst.fr/prise-parole-2026/">Les permanents de la CST prennent la parole</a> (projet Cinéthikia), CST, 2026.</li>
+    <li><a href="https://impactbench.media.mit.edu/about">ImpactBench</a>, MIT Media Lab, 2026.</li>
+    <li><a href="https://www.juriguide.com/2026/11/01/cnc-aides-intelligence-artificielle-auteurs-conditions-financement-novembre-2026/">Aides du CNC et intelligence artificielle</a>, Juriguide, 2026.</li>
   </ul>
-  <p class="small muted">La liste complète des sources et les études de cas sont sur le site.</p>
+  <p class="small muted">Méthodologie détaillée : <a href="https://github.com/WapsDevs/HC/blob/main/docs/methodologie.md">github.com/WapsDevs/HC/blob/main/docs/methodologie.md</a>. Les autres sources et les études de cas sont sur le site.</p>
 </section>
 
 </body>

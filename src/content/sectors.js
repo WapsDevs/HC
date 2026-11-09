@@ -43,14 +43,14 @@ export const SECTORS = [
       fr: [
         ['Concept et game design', 'Règles, systèmes, niveaux, expérience de jeu', 'Variantes de niveaux, équilibrage suggéré'],
         ['Narration', 'Univers, quêtes, dialogues', 'Dialogues, textes d’ambiance'],
-        ['Art et audio', 'Direction artistique, personnages, musiques, voix', 'Textures, illustrations, voix de synthèse'],
+        ['Art et audio', 'Direction artistique, personnages, voix, effets sonores', 'Textures, illustrations, voix de synthèse'],
         ['Programmation', 'Architecture, systèmes, outils', 'Code généré conservé dans le produit'],
         ['Intégration et tests', 'Sélection et réglage des assets, validation', 'Contenus générés pendant la partie'],
       ],
       en: [
         ['Concept and game design', 'Rules, systems, levels, player experience', 'Level variants, suggested balancing'],
         ['Narrative', 'World, quests, dialogue', 'Dialogue, flavour text'],
-        ['Art and audio', 'Art direction, characters, music, voices', 'Textures, illustrations, synthetic voices'],
+        ['Art and audio', 'Art direction, characters, voices, sound effects', 'Textures, illustrations, synthetic voices'],
         ['Programming', 'Architecture, systems, tools', 'Generated code kept in the product'],
         ['Integration and QA', 'Asset selection and tuning, approval', 'Content generated during play'],
       ],

@@ -1,6 +1,7 @@
 // Études de cas : œuvres réelles, faits publiés, classification HYPOTHÉTIQUE.
 // Aucune de ces œuvres n'a été déclarée ou évaluée selon HC.
 // level : 'minus' | 'base' | 'plus' ; range : niveau alternatif plausible.
+// ai : mention IA générative, distincte du niveau (voir AI_USE dans i18n.js). Méthode v0.3.
 
 export const CASES = [
   {
@@ -8,6 +9,7 @@ export const CASES = [
     title: 'Spider-Man: Into the Spider-Verse',
     meta: { fr: 'Film d’animation · 2018 · Sony Pictures Animation', en: 'Animated film · 2018 · Sony Pictures Animation' },
     level: 'plus',
+    ai: 'assist',
     facts: {
       fr: [
         'Les traits d’encrage sur les visages devaient être ajustés image par image.',
@@ -35,6 +37,7 @@ export const CASES = [
     title: 'Secret Invasion',
     meta: { fr: 'Série · 2023 · Marvel Studios', en: 'Series · 2023 · Marvel Studios' },
     level: 'plus',
+    ai: 'partial',
     part: { level: 'base', fr: 'Générique d’ouverture', en: 'Opening title sequence' },
     facts: {
       fr: [
@@ -61,6 +64,7 @@ export const CASES = [
     title: 'Late Night with the Devil',
     meta: { fr: 'Film · 2023 · Cameron et Colin Cairnes', en: 'Film · 2023 · Cameron and Colin Cairnes' },
     level: 'plus',
+    ai: 'partial',
     facts: {
       fr: [
         'Les réalisateurs ont indiqué avoir utilisé l’IA générative pour trois images fixes.',
@@ -85,8 +89,8 @@ export const CASES = [
     id: 'zarya',
     title: 'Zarya of the Dawn',
     meta: { fr: 'Bande dessinée · 2022 · Kris Kashtanova', en: 'Comic · 2022 · Kris Kashtanova' },
-    level: 'minus',
-    range: 'base',
+    level: 'base',
+    ai: 'extensive',
     facts: {
       fr: [
         'Le texte a été écrit par l’auteur. Les images ont été produites avec Midjourney.',
@@ -98,12 +102,12 @@ export const CASES = [
       ],
     },
     reasoning: {
-      fr: 'Dans une bande dessinée, les images pèsent lourd. Ici elles sont générées ; l’écriture, le tri et la mise en page sont humains.',
-      en: 'Images carry a lot of weight in a comic. Here they are generated; writing, selection and layout are human.',
+      fr: 'Les images sont générées, mais l’intention, l’écriture, le choix des images et la mise en page sont humains. La méthode 0.3, qui sépare contribution et usage de l’IA, fait passer ce cas de HC− à HC.',
+      en: 'The images are generated, but intent, writing, image selection and layout are human. Method 0.3, which separates contribution from AI use, moves this case from HC− to HC.',
     },
     limits: {
-      fr: 'L’ampleur des retouches sur les images est discutée, d’où l’hésitation avec HC. Une décision de droit d’auteur n’est pas un niveau HC.',
-      en: 'How much the images were edited is debated, hence the hesitation with HC. A copyright decision is not an HC level.',
+      fr: 'L’ampleur des retouches sur les images est discutée. Une décision de droit d’auteur n’est pas un niveau HC.',
+      en: 'How much the images were edited is debated. A copyright decision is not an HC level.',
     },
     sources: ['zaryaUsco', 'zaryaCc'],
   },
@@ -111,7 +115,9 @@ export const CASES = [
     id: 'holidays',
     title: 'Holidays Are Coming (Coca-Cola)',
     meta: { fr: 'Publicité · 2024 · Secret Level, Silverside AI, Wild Card', en: 'Commercial · 2024 · Secret Level, Silverside AI, Wild Card' },
-    level: 'minus',
+    level: 'base',
+    range: 'minus',
+    ai: 'extensive',
     facts: {
       fr: [
         'Trois versions d’un spot de 1995 ont été recréées avec des outils de vidéo générative.',
@@ -125,8 +131,8 @@ export const CASES = [
       ],
     },
     reasoning: {
-      fr: 'Les images à l’écran sont générées. Le travail humain porte sur le concept, la direction, la sélection et le montage.',
-      en: 'The on-screen images are generated. Human work covers the concept, direction, selection and editing.',
+      fr: 'Les images à l’écran sont générées. Le concept adapte une campagne existante ; la direction, la sélection parmi des milliers de plans et le montage sont humains. Le profil estimé donne HC, avec une IA étendue.',
+      en: 'The on-screen images are generated. The concept adapts an existing campaign; direction, selection among thousands of shots and editing are human. The estimated profile gives HC, with extensive AI.',
     },
     limits: {
       fr: 'Chaque version a été faite par un studio différent et mériterait sa propre fiche. Détails issus de la presse.',
@@ -139,6 +145,7 @@ export const CASES = [
     title: 'Arc Raiders',
     meta: { fr: 'Jeu vidéo · 2025 · Embark Studios', en: 'Video game · 2025 · Embark Studios' },
     level: 'plus',
+    ai: 'partial',
     range: 'base',
     facts: {
       fr: [
